@@ -7,62 +7,57 @@
 <title>رمضان مرحب يا شهر الصوم 🌙</title>
 
 <style>
-* {box-sizing:border-box}
-body {
+*{box-sizing:border-box}
+body{
  margin:0;
- background:radial-gradient(circle,#172e5c,#050b20);
- color:#ffe6a6;
- font-family:Tahoma,Arial;
+ background:radial-gradient(circle at top,#233d72,#09152f 55%,#030817);
+ color:#fff0c5;
+ font-family:Tahoma,Arial,sans-serif;
  text-align:center;
  overflow-x:hidden;
- min-height:100vh;
 }
-header {padding:45px 15px 20px}
-h1 {
- color:#ffd36b;
- font-size:clamp(30px,7vw,55px);
- text-shadow:0 0 20px #ffca55;
+header{padding:45px 15px 20px}
+h1{
+ color:#ffdc83;
+ font-size:clamp(30px,7vw,52px);
+ text-shadow:0 0 20px #ffc44c;
 }
-.subtitle {font-size:20px;line-height:2}
-.moon {
+.moon{
  font-size:100px;
  animation:glow 2s infinite alternate;
 }
-@keyframes glow {
- from {filter:drop-shadow(0 0 8px gold)}
- to {filter:drop-shadow(0 0 35px gold)}
+@keyframes glow{
+ to{filter:drop-shadow(0 0 35px gold)}
 }
-.lanterns {
+.intro{font-size:19px;line-height:2}
+.lanterns{
  display:flex;
  justify-content:space-around;
- margin:20px auto;
  max-width:700px;
+ margin:20px auto;
 }
-.lantern {
+.lantern{
  font-size:55px;
  animation:swing 2s infinite alternate;
  transform-origin:top;
 }
-@keyframes swing {
- from {transform:rotate(-12deg)}
- to {transform:rotate(12deg)}
+@keyframes swing{
+ from{transform:rotate(-12deg)}
+ to{transform:rotate(12deg)}
 }
-.card {
+.card{
  background:#ffffff12;
  border:1px solid #e9bd63;
  border-radius:22px;
  padding:25px 15px;
  margin:25px auto;
- width:90%;
- max-width:600px;
+ width:92%;
+ max-width:650px;
  box-shadow:0 0 25px #dba94a33;
 }
-.date {
- font-size:23px;
- color:#ffe19a;
- line-height:2;
-}
-button {
+.card h2{color:#ffd77b}
+.date{font-size:23px;line-height:2}
+button{
  background:linear-gradient(45deg,#d69b35,#ffe39a);
  color:#302044;
  border:0;
@@ -73,17 +68,31 @@ button {
  margin:12px;
  cursor:pointer;
 }
-.message {
- font-size:20px;
- line-height:2;
+.message{font-size:19px;line-height:2}
+iframe{
+ width:100%;
+ max-width:500px;
+ height:250px;
+ border:2px solid #e9bd63;
+ border-radius:15px;
 }
-footer {padding:30px;color:#d7c18f}
-canvas {
+canvas{
  position:fixed;
  inset:0;
  pointer-events:none;
- z-index:5;
+ z-index:10;
 }
+.star{
+ position:fixed;
+ color:#ffe6a4;
+ animation:twinkle 2s infinite alternate;
+ pointer-events:none;
+}
+@keyframes twinkle{
+ from{opacity:.2}
+ to{opacity:1;text-shadow:0 0 15px gold}
+}
+footer{padding:30px;color:#d7c18f}
 </style>
 </head>
 
@@ -91,10 +100,15 @@ canvas {
 
 <canvas id="fireworks"></canvas>
 
+<div class="star" style="top:15%;left:10%">✦</div>
+<div class="star" style="top:30%;right:12%">✧</div>
+<div class="star" style="top:55%;left:8%">✦</div>
+<div class="star" style="top:75%;right:8%">✧</div>
+
 <header>
 <div class="moon">🌙</div>
 <h1>رمضان مرحب يا شهر الصوم</h1>
-<p class="subtitle">
+<p class="intro">
 أهلاً يا شهر الخير والبركة ❤️<br>
 نوّرت الدنيا بقدومك يا رمضان
 </p>
@@ -115,8 +129,22 @@ canvas {
 
 <section class="card">
 <h2>🎆 احتفالات رمضان</h2>
-<p class="message">اضغطي هنا وخلي السما تنور!</p>
+<p class="message">يلا ننور السما بالألعاب النارية!</p>
 <button onclick="celebrate()">🎇 شغّلي الألعاب النارية</button>
+</section>
+
+<section class="card">
+<h2>🎵 أغنية رمضان</h2>
+<p class="message">افرحوا يا بنات يلا وهيصوا ❤️</p>
+
+<iframe
+src="https://www.youtube-nocookie.com/embed/LzReu29rR9s"
+title="أغنية افرحوا يا بنات يلا وهيصوا"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+allowfullscreen>
+</iframe>
+
+<p>اضغطي على الفيديو لتشغيل الأغنية 🎶</p>
 </section>
 
 <section class="card">
@@ -124,33 +152,26 @@ canvas {
 <p class="message">
 رمضان كريم 🌙<br>
 يارب يكون شهر مليان فرحة وراحة بال<br>
-وتتحقق فيه كل الأمنيات الجميلة ❤️
+وتتحقق فيه كل الأمنيات الجميلة ❤️<br>
+وكل سنة وأنتم طيبين
 </p>
 </section>
 
-<section class="card">
-<h2>🎵 أغنية رمضان</h2>
-<p>افرحوا يا بنات يلا وهيصوا</p>
-<p>هنضيف مشغل الأغنية هنا بعد تحديد رابط الفيديو.</p>
-</section>
-
 <footer>
-كل سنة وأنتم طيبين ❤️<br>
-رمضان أحلى بوجودكم 🌙
+صُنع بكل حب بمناسبة شهر رمضان 🌙❤️
 </footer>
 
 <script>
 // التاريخ الهجري
-try {
- const hijri = new Intl.DateTimeFormat(
+try{
+ const hijri=new Intl.DateTimeFormat(
  'ar-EG-u-ca-islamic-umalqura',
  {day:'numeric',month:'long',year:'numeric'}
  ).format(new Date());
- document.getElementById('hijri').textContent =
- hijri + ' هـ';
-} catch(e) {
- document.getElementById('hijri').textContent =
- 'رمضان كريم 🌙';
+
+ document.getElementById('hijri').textContent=hijri+' هـ';
+}catch(e){
+ document.getElementById('hijri').textContent='رمضان كريم 🌙';
 }
 
 // الألعاب النارية
@@ -159,8 +180,8 @@ const ctx=canvas.getContext('2d');
 let particles=[];
 
 function resize(){
- canvas.width=innerWidth;
- canvas.height=innerHeight;
+ canvas.width=window.innerWidth;
+ canvas.height=window.innerHeight;
 }
 resize();
 window.addEventListener('resize',resize);
@@ -174,7 +195,8 @@ function burst(x,y){
    vx:Math.cos(angle)*speed,
    vy:Math.sin(angle)*speed,
    life:65,
-   color:['#ffd36b','#ff78bd','#8ceaff','#ffffff'][Math.floor(Math.random()*4)]
+   color:['#ffd36b','#ff78bd','#8ceaff','#ffffff']
+   [Math.floor(Math.random()*4)]
   });
  }
 }
@@ -192,24 +214,27 @@ function celebrate(){
 
 function animate(){
  ctx.clearRect(0,0,canvas.width,canvas.height);
+
  particles.forEach(p=>{
   p.x+=p.vx;
   p.y+=p.vy;
   p.vy+=0.035;
   p.life--;
+
   ctx.globalAlpha=Math.max(0,p.life/65);
   ctx.fillStyle=p.color;
   ctx.beginPath();
   ctx.arc(p.x,p.y,3,0,Math.PI*2);
   ctx.fill();
  });
+
  ctx.globalAlpha=1;
  particles=particles.filter(p=>p.life>0);
  requestAnimationFrame(animate);
 }
 animate();
 
-// ألعاب نارية تلقائية
+// احتفال عند فتح الموقع
 setTimeout(celebrate,1000);
 </script>
 
