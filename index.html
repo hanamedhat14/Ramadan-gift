@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رمضان مرحب يا شهر الصوم 🌙</title>
+
+<style>
+* {box-sizing:border-box}
+body {
+ margin:0;
+ background:radial-gradient(circle,#172e5c,#050b20);
+ color:#ffe6a6;
+ font-family:Tahoma,Arial;
+ text-align:center;
+ overflow-x:hidden;
+ min-height:100vh;
+}
+header {padding:45px 15px 20px}
+h1 {
+ color:#ffd36b;
+ font-size:clamp(30px,7vw,55px);
+ text-shadow:0 0 20px #ffca55;
+}
+.subtitle {font-size:20px;line-height:2}
+.moon {
+ font-size:100px;
+ animation:glow 2s infinite alternate;
+}
+@keyframes glow {
+ from {filter:drop-shadow(0 0 8px gold)}
+ to {filter:drop-shadow(0 0 35px gold)}
+}
+.lanterns {
+ display:flex;
+ justify-content:space-around;
+ margin:20px auto;
+ max-width:700px;
+}
+.lantern {
+ font-size:55px;
+ animation:swing 2s infinite alternate;
+ transform-origin:top;
+}
+@keyframes swing {
+ from {transform:rotate(-12deg)}
+ to {transform:rotate(12deg)}
+}
+.card {
+ background:#ffffff12;
+ border:1px solid #e9bd63;
+ border-radius:22px;
+ padding:25px 15px;
+ margin:25px auto;
+ width:90%;
+ max-width:600px;
+ box-shadow:0 0 25px #dba94a33;
+}
+.date {
+ font-size:23px;
+ color:#ffe19a;
+ line-height:2;
+}
+button {
+ background:linear-gradient(45deg,#d69b35,#ffe39a);
+ color:#302044;
+ border:0;
+ border-radius:30px;
+ padding:14px 25px;
+ font-size:17px;
+ font-weight:bold;
+ margin:12px;
+ cursor:pointer;
+}
+.message {
+ font-size:20px;
+ line-height:2;
+}
+footer {padding:30px;color:#d7c18f}
+canvas {
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:5;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<header>
+<div class="moon">🌙</div>
+<h1>رمضان مرحب يا شهر الصوم</h1>
+<p class="subtitle">
+أهلاً يا شهر الخير والبركة ❤️<br>
+نوّرت الدنيا بقدومك يا رمضان
+</p>
+</header>
+
+<div class="lanterns">
+<div class="lantern">🏮</div>
+<div class="lantern">✨</div>
+<div class="lantern">🏮</div>
+<div class="lantern">✨</div>
+<div class="lantern">🏮</div>
+</div>
+
+<section class="card">
+<h2>📅 التاريخ الهجري</h2>
+<div class="date" id="hijri">جاري حساب التاريخ...</div>
+</section>
+
+<section class="card">
+<h2>🎆 احتفالات رمضان</h2>
+<p class="message">اضغطي هنا وخلي السما تنور!</p>
+<button onclick="celebrate()">🎇 شغّلي الألعاب النارية</button>
+</section>
+
+<section class="card">
+<h2>💌 رسالة رمضانية</h2>
+<p class="message">
+رمضان كريم 🌙<br>
+يارب يكون شهر مليان فرحة وراحة بال<br>
+وتتحقق فيه كل الأمنيات الجميلة ❤️
+</p>
+</section>
+
+<section class="card">
+<h2>🎵 أغنية رمضان</h2>
+<p>افرحوا يا بنات يلا وهيصوا</p>
+<p>هنضيف مشغل الأغنية هنا بعد تحديد رابط الفيديو.</p>
+</section>
+
+<footer>
+كل سنة وأنتم طيبين ❤️<br>
+رمضان أحلى بوجودكم 🌙
+</footer>
+
+<script>
+// التاريخ الهجري
+try {
+ const hijri = new Intl.DateTimeFormat(
+ 'ar-EG-u-ca-islamic-umalqura',
+ {day:'numeric',month:'long',year:'numeric'}
+ ).format(new Date());
+ document.getElementById('hijri').textContent =
+ hijri + ' هـ';
+} catch(e) {
+ document.getElementById('hijri').textContent =
+ 'رمضان كريم 🌙';
+}
+
+// الألعاب النارية
+const canvas=document.getElementById('fireworks');
+const ctx=canvas.getContext('2d');
+let particles=[];
+
+function resize(){
+ canvas.width=innerWidth;
+ canvas.height=innerHeight;
+}
+resize();
+window.addEventListener('resize',resize);
+
+function burst(x,y){
+ for(let i=0;i<65;i++){
+  const angle=Math.random()*Math.PI*2;
+  const speed=2+Math.random()*5;
+  particles.push({
+   x,y,
+   vx:Math.cos(angle)*speed,
+   vy:Math.sin(angle)*speed,
+   life:65,
+   color:['#ffd36b','#ff78bd','#8ceaff','#ffffff'][Math.floor(Math.random()*4)]
+  });
+ }
+}
+
+function celebrate(){
+ for(let i=0;i<7;i++){
+  setTimeout(()=>{
+   burst(
+    Math.random()*canvas.width,
+    Math.random()*canvas.height*.65
+   );
+  },i*250);
+ }
+}
+
+function animate(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ particles.forEach(p=>{
+  p.x+=p.vx;
+  p.y+=p.vy;
+  p.vy+=0.035;
+  p.life--;
+  ctx.globalAlpha=Math.max(0,p.life/65);
+  ctx.fillStyle=p.color;
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,3,0,Math.PI*2);
+  ctx.fill();
+ });
+ ctx.globalAlpha=1;
+ particles=particles.filter(p=>p.life>0);
+ requestAnimationFrame(animate);
+}
+animate();
+
+// ألعاب نارية تلقائية
+setTimeout(celebrate,1000);
+</script>
+
+</body>
+</html>
